@@ -133,7 +133,7 @@ id.
 <div class="codeContent panelContent pdl">
 
 ``` java
-Roam.startTrip("GEOSPARK-TRIP-ID", "GEOSPARK-TRIP-DESCRIPTION", success => {
+Roam.startTrip("TRIP-ID", "ROAM-TRIP-DESCRIPTION", success => {
 // do something on success
 },
 error => {
@@ -153,7 +153,7 @@ id.
 <div class="codeContent panelContent pdl">
 
 ``` java
-Roam.pauseTrip("GEOSPARK-TRIP-ID", success => {
+Roam.pauseTrip("TRIP-ID", success => {
 // do something on success
 },
 error => {
@@ -172,7 +172,7 @@ To resume the trip.
 <div class="codeContent panelContent pdl">
 
 ``` java
-Roam.resumeTrip("GEOSPARK-TRIP-ID", success => {
+Roam.resumeTrip("TRIP-ID", success => {
 // do something on success
 },
 error => {
@@ -191,7 +191,7 @@ To stop the trip.
 <div class="codeContent panelContent pdl">
 
 ``` java
-Roam.stopTrip("GEOSPARK-TRIP-ID", success => {
+Roam.stopTrip("ROAM-TRIP-ID", success => {
 // do something on success
 },
 error => {
@@ -213,7 +213,7 @@ Subscribe to tripStatus using tripId to get real time trip status.
 
 ```
 //subscribe to trip status
-Roam.subscribeTripStatus("GeoSpark Trip ID");
+Roam.subscribeTripStatus("Trip ID");
 ```
 </div>
 </div>
@@ -226,7 +226,7 @@ To stop receiving trip status updates, use the below method.
 
 ```
 //unsubscribe to trip status
-Roam.unSubscribeTripStatus("GeoSpark Trip ID");
+Roam.unSubscribeTripStatus("Trip ID");
 ```
 </div>
 </div>
