@@ -191,7 +191,7 @@ To stop the trip.
 <div class="codeContent panelContent pdl">
 
 ``` java
-Roam.stopTrip("ROAM-TRIP-ID", success => {
+Roam.stopTrip("TRIP-ID", success => {
 // do something on success
 },
 error => {
