@@ -190,7 +190,7 @@ for continuous tracking.
 
 |          |                   |                    |                                |
 | -------- | ----------------- | ------------------ | ------------------------------ |
-| **Mode** | **Battery usage** | **Updates every ** | **Optimised for/advised for ** |
+| **Mode** | **Battery usage** | **Updates every**  | **Optimised for/advised for**  |
 | Active   | 6% - 12%          | 25 ~ 250 meters    | Ride Hailing / Sharing         |
 | Balanced | 3% - 6%           | 50 ~ 500 meters    | On Demand Services             |
 | Passive  | 0% - 1%           | 100 ~ 1000 meters  | Social Apps                    |
@@ -253,11 +253,21 @@ Roam.startSelfTrackingCustom(true, true, Roam.ActivityType.FITNESS,
 You may see a delay if the user's device is in low power mode or has
 connectivity issues.
 
-You only need to call these methods once, as these settings will be persisted across App sessions.
+**Listeners**
+
+To listen to location updates you only need to call these methods once, as these settings will be persisted across App sessions.
+
 To listen for location updates, you can add event listeners:
 ```
 Roam.startListener('location', (result) => {   
  // do something with location
+});
+```
+
+To listen for error updates, you can add event listeners:
+```
+Roam.startListener('error', (result) => {   
+ // do something with error
 });
 ```
 
@@ -267,6 +277,8 @@ You can also remove event listeners:
 //Stop location updates
 Roam.stopListener('location'); 
 
+//Stop error updates
+Roam.stopListener('error');  
 ```
 
 Stop Tracking 
