@@ -1,4 +1,4 @@
-The GeoSpark React Native SDK makes it quick and easy to build a
+The Roam React Native SDK makes it quick and easy to build a
 location tracker for your React Native app. We provide powerful and
 customizable tracking modes and features that can be used to collect
 your users location updates.
@@ -13,8 +13,8 @@ Here’s a link to our example app :
 In your project directory, install from npm, and then link it.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-$ npm install react-native-geospark --save
-$ react-native link react-native-geospark
+$ npm install react-native-roam --save
+$ react-native link react-native-roam
 ```
 
 **Installation** 
@@ -82,7 +82,7 @@ dependencies {
 Import the module in `App.js` file
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-import GeoSpark from 'react-native-geospark'; 
+import Roam from 'react-native-roam'; 
 ```
 
 **Android**
@@ -129,11 +129,11 @@ Creating Users
 
 Once the SDK is initialized, we need to *create* or *get a user* to
 start the tracking and use other methods. Every user created will have a
-unique GeoSpark identifier which will be used later to login and access
-developer APIs. We can call it as GeoSpark userId.
+unique Roam identifier which will be used later to login and access
+developer APIs. We can call it as Roam userId.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-GeoSpark.createUser("Description", success => {
+Roam.createUser("Description", success => {
  // do something on success    
 },
 error => {
@@ -150,14 +150,14 @@ You can always set or update user descriptions later using the below
 code.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-GeoSpark.setDescription("SET USER DESCRIPTION HERE");
+Roam.setDescription("SET USER DESCRIPTION HERE");
 ```
 
 If you already have a GeoSpark userID which you would like to reuse
 instead of creating a new user, use the below to get user session.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-GeoSpark.getUser("USER-ID", success => {
+Roam.getUser("USER-ID", success => {
 // do something on success    
 },
 error => {
@@ -169,7 +169,7 @@ You can subscribe to locations and events and use the data locally on your devic
 To do that, you need to set the location and event listener to `true` using the below method. By default the status will set to `false` and needs to be set to `true` in order to stream the location and events updates to the same device or other devices.
 
 ```
-GeoSpark.toggleListener(locations, events, success => {
+Roam.toggleListener(locations, events, success => {
  // do something on success    
 },
 error => {
@@ -187,23 +187,23 @@ get motion permission for iOS.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 // Call this method to check Location Permission for Android & iOS
-GeoSpark.checkLocationPermission( status => {    
+Roam.checkLocationPermission( status => {    
 // do something with status
 });
 
 ​// Call this method to request Location Permission for Android & iOS
-GeoSpark.requestLocationPermission();
+Roam.requestLocationPermission();
 ```
 
 **Android**
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 // Call this method to check Location services for Android
-GeoSpark.checkLocationServices( status => {    
+Roam.checkLocationServices( status => {    
 // do something with status
 }); 
 ​// Call this method to request Location services for Android
-GeoSpark.requestLocationServices();
+Roam.requestLocationServices();
 ```
 
 To start tracking the location above Android 10
@@ -214,7 +214,7 @@ GeoSpark.checkBackgroundLocationPermission( status => {
 // do something with status
 });
 // Call this method to request background location Permission for Android
-GeoSpark.requestBackgroundLocationPermission();
+Roam.requestBackgroundLocationPermission();
 ```
 
 Location Tracking 
@@ -224,15 +224,15 @@ Location Tracking
 ### Start Tracking 
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-GeoSpark.startTracking(TrackingMode);
+Roam.startTracking(TrackingMode);
 ```
 
 Use the tracking modes while you use the startTracking method
-`GeoSpark.startTracking`
+`Roam.startTracking`
 
 ### **Tracking Modes** 
 
-GeoSpark has three default tracking modes along with a custom version.
+Roam has three default tracking modes along with a custom version.
 They differ based on the frequency of location updates and battery
 consumption. The higher the frequency, the higher is the battery
 consumption. Android you must use [foreground
@@ -252,11 +252,11 @@ for continuous tracking.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 //active tracking
-GeoSpark.startTracking(GeoSpark.TrackingMode.ACTIVE);
+Roam.startTracking(Roam.TrackingMode.ACTIVE);
 // balanced tracking
-GeoSpark.startTracking(GeoSpark.TrackingMode.BALANCED);
+Roam.startTracking(Roam.TrackingMode.BALANCED);
 // passive tracking
-GeoSpark.startTracking(GeoSpark.TrackingMode.PASSIVE);
+Roam.startTracking(Roam.TrackingMode.PASSIVE);
 ```
 
 ### Custom Tracking Modes 
@@ -279,28 +279,27 @@ customize and build your own tracking modes.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 //Update location based on distance between locations.
-GeoSpark.startTrackingDistanceInterval("DISTANCE IN METERS", "STATIONARY DURATION IN SECONDS",
-                        GeoSpark.DesiredAccuracy.HIGH);
+Roam.startTrackingDistanceInterval("DISTANCE IN METERS", "STATIONARY DURATION IN SECONDS", Roam.DesiredAccuracy.HIGH);
 ```
 
 **Time between location updates example code:**
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 //Update location based on time interval.
-GeoSpark.startTrackingTimeInterval("INTERVAL IN SECONDS", GeoSpark.DesiredAccuracy.HIGH);
+Roam.startTrackingTimeInterval("INTERVAL IN SECONDS", Roam.DesiredAccuracy.HIGH);
 ```
 
 **iOS**
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-GeoSpark.startTrackingCustom(allowBackground,pauseAutomatic,activityType,
+Roam.startTrackingCustom(allowBackground,pauseAutomatic,activityType,
                               desiredAccuracy,showBackIndicator,distanceFilter,accuracyFilter);
 ```
 
 Example
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-GeoSpark.startTrackingCustom(true,true,GeoSpark.ActivityType.FITNESS,
+Roam.startTrackingCustom(true,true,GeoSpark.ActivityType.FITNESS,
           GeoSpark.DesiredAccuracyIOS.BEST,true,10,10);
 ```
 
@@ -313,7 +312,7 @@ Stop Tracking
 To stop the tracking use the below method.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-GeoSpark.stopTracking();
+Roam.stopTracking();
 ```
 
 Publish Messages 
@@ -325,7 +324,7 @@ It will start publishing the location updates which will be available for other 
 We will now have an option to send `meta-data` as a parameter along with location updates in the below json format.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-GeoSpark.publishOnly(arrayOfPublishParameters, metadataJSON);
+Roam.publishOnly(arrayOfPublishParameters, metadataJSON);
 ```
 Example
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
@@ -337,9 +336,9 @@ let arrayOfPublishParameters = [GeoSpark.Publish.USER_ID,
 //Metadata is not mandatory
 let metadataJSON = {"METADATA": {"1": true, "2": true, "3":true}};
 
-GeoSpark.publishOnly(arrayOfPublishParameters, metadataJSON);
+Roam.publishOnly(arrayOfPublishParameters, metadataJSON);
 (optional)
-GeoSpark.publishOnly(arrayOfPublishParameters, null);
+Roam.publishOnly(arrayOfPublishParameters, null);
 ```
 **PublishAndSave**
 
@@ -347,22 +346,22 @@ It will both publish location data and these data will be sent to Roam servers f
 We will now have an option to send meta-data as a parameter along with location updates in the below json format.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-GeoSpark.publishAndSave(metadataJSON);
+Roam.publishAndSave(metadataJSON);
 ```
 Example
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 //Metadata is not mandatory
 let metadataJSON = {"METADATA": {"1": true, "2": true, "3":true}};
 
-GeoSpark.publishAndSave(metadataJSON);
+Roam.publishAndSave(metadataJSON);
 (optional)
-GeoSpark.publishAndSave(null);
+Roam.publishAndSave(null);
 ```
 **StopPublishing**
 
 It will stop publishing the location data to other clients.
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-GeoSpark.stopPublishing();
+Roam.stopPublishing();
 ```
 
 Subscribe Messages
@@ -372,20 +371,20 @@ Now that you have enabled the location listener, use the below method to subscri
 
 **Subscribe**
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-GeoSpark.subscribe(TYPE, "USER-ID");
+Roam.subscribe(TYPE, "USER-ID");
 ```
 **UnSubscribe**
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-GeoSpark.unSubscribe(TYPE, "USER-ID");
+Roam.unSubscribe(TYPE, "USER-ID");
 ```
 
 <div class="table-wrap">
 
-| **Type**                            | **Description** | 
-| ----------------------------------- | -------- | 
-| GeoSpark.SubscribeListener.LOCATION | Subscribe to your own location (or) other user's location updates.   | 
-| GeoSpark.SubscribeListener.EVENTS   | Subscribe to your own events.  | 
-| GeoSpark.SubscribeListener.BOTH     | Subscribe to your own events and location (or) other user's location updates.  | 
+| **Type**                        | **Description** | 
+| --------------------------------| -------- | 
+| Roam.SubscribeListener.LOCATION | Subscribe to your own location (or) other user's location updates.   | 
+| Roam.SubscribeListener.EVENTS   | Subscribe to your own events.  | 
+| Roam.SubscribeListener.BOTH     | Subscribe to your own events and location (or) other user's location updates.  | 
 
 
 
