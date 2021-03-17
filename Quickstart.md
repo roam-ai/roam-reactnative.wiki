@@ -210,7 +210,7 @@ To start tracking the location above Android 10
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 // Call this method to check background location permission for Android
-GeoSpark.checkBackgroundLocationPermission( status => {        
+Roam.checkBackgroundLocationPermission( status => {        
 // do something with status
 });
 // Call this method to request background location Permission for Android
@@ -299,8 +299,8 @@ Roam.startTrackingCustom(allowBackground,pauseAutomatic,activityType,
 Example
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-Roam.startTrackingCustom(true,true,GeoSpark.ActivityType.FITNESS,
-          GeoSpark.DesiredAccuracyIOS.BEST,true,10,10);
+Roam.startTrackingCustom(true,true,Roam.ActivityType.FITNESS,
+          Roam.DesiredAccuracyIOS.BEST,true,10,10);
 ```
 
 You may see a delay if the user's device is in low power mode or has
@@ -329,9 +329,9 @@ Roam.publishOnly(arrayOfPublishParameters, metadataJSON);
 Example
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 //arrayOfPublishParameters is mandatory 
-let arrayOfPublishParameters = [GeoSpark.Publish.USER_ID, 
-           GeoSpark.Publish.APP_ID,
-           GeoSpark.Publish.APP_CONTEXT];
+let arrayOfPublishParameters = [Roam.Publish.USER_ID, 
+           Roam.Publish.APP_ID,
+           Roam.Publish.APP_CONTEXT];
 
 //Metadata is not mandatory
 let metadataJSON = {"METADATA": {"1": true, "2": true, "3":true}};
