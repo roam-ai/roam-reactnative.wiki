@@ -54,7 +54,7 @@ Embed Swift Standard Libraries' to 'Yes'.
 
 2.  Open the app workspace file `(AppName.xcworkspace)` in Xcode.
 
-3.  Move the `RNGeoSpark.h` and `RNGeoSpark.m` files to your project.
+3.  Move the `RNRoam.h` and `RNRoam.m` files to your project.
     When shown a popup window, select Create groups.
 
 **Android**
