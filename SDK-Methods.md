@@ -5,7 +5,7 @@ You can also get the current status of listeners with the below method.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.getListenerStatus(success => {
+Roam.getListenerStatus(success => {
 // do something on success    
 },
 error => {
@@ -21,25 +21,25 @@ You only need to call these methods once, as these settings will be persisted ac
 
 To listen for location updates, you can add event listeners:
 ```
-GeoSpark.startListener('location', (result) => {   
+Roam.startListener('location', (result) => {   
  // do something with location
 });
 ```
 To listen for location received updates, you can add event listeners:
 ```
-GeoSpark.startListener('location_received', (result) => {   
+Roam.startListener('location_received', (result) => {   
  // do something with location
 });
 ```
 To listen for trip status updates, you can add event listeners:
 ```
-GeoSpark.startListener('trip_status', (result) => {   
+Roam.startListener('trip_status', (result) => {   
  // do something with trip_status
 });
 ```
 To listen for error updates, you can add event listeners:
 ```
-GeoSpark.startListener('error', (result) => {   
+Roam.startListener('error', (result) => {   
  // do something with error
 });
 ```
@@ -47,16 +47,16 @@ Add event listeners outside of your component lifecycle (e.g., outside of compon
 You can also remove event listeners:
 ```
 //Stop location updates
-GeoSpark.stopListener('location'); 
+Roam.stopListener('location'); 
 
 //Stop location received updates
-GeoSpark.stopListener('location_received');  
+Roam.stopListener('location_received');  
 
 //Stop trip updates
-GeoSpark.stopListener('trip_status');  
+Roam.stopListener('trip_status');  
 
 //Stop error updates
-GeoSpark.stopListener('error');  
+Roam.stopListener('error');  
 ```
 
 # Toggle Event Flags
@@ -70,7 +70,7 @@ below.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.toggleEvents(geofence, trip, location, movingGeofence, success => {
+Roam.toggleEvents(geofence, trip, location, movingGeofence, success => {
 // do something on success  
 },
 error => {
@@ -93,7 +93,7 @@ online trip.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.createTrip(offline, success => {
+Roam.createTrip(offline, success => {
 // do something on success  
 },
 error => {
@@ -113,7 +113,7 @@ trips and `false` to get online trips.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.activeTrips(offline, success => {
+Roam.activeTrips(offline, success => {
 // do something on success
 },
 error => {
@@ -133,7 +133,7 @@ id.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.startTrip("GEOSPARK-TRIP-ID", "GEOSPARK-TRIP-DESCRIPTION", success => {
+Roam.startTrip("GEOSPARK-TRIP-ID", "GEOSPARK-TRIP-DESCRIPTION", success => {
 // do something on success
 },
 error => {
@@ -153,7 +153,7 @@ id.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.pauseTrip("GEOSPARK-TRIP-ID", success => {
+Roam.pauseTrip("GEOSPARK-TRIP-ID", success => {
 // do something on success
 },
 error => {
@@ -172,7 +172,7 @@ To resume the trip.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.resumeTrip("GEOSPARK-TRIP-ID", success => {
+Roam.resumeTrip("GEOSPARK-TRIP-ID", success => {
 // do something on success
 },
 error => {
@@ -191,7 +191,7 @@ To stop the trip.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.stopTrip("GEOSPARK-TRIP-ID", success => {
+Roam.stopTrip("GEOSPARK-TRIP-ID", success => {
 // do something on success
 },
 error => {
@@ -213,7 +213,7 @@ Subscribe to tripStatus using tripId to get real time trip status.
 
 ```
 //subscribe to trip status
-GeoSpark.subscribeTripStatus("GeoSpark Trip ID");
+Roam.subscribeTripStatus("GeoSpark Trip ID");
 ```
 </div>
 </div>
@@ -226,7 +226,7 @@ To stop receiving trip status updates, use the below method.
 
 ```
 //unsubscribe to trip status
-GeoSpark.unSubscribeTripStatus("GeoSpark Trip ID");
+Roam.unSubscribeTripStatus("GeoSpark Trip ID");
 ```
 </div>
 </div>
