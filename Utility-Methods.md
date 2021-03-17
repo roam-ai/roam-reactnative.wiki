@@ -7,7 +7,7 @@ Check whether your App has location permission.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.checkLocationPermission( status => {
+Roam.checkLocationPermission( status => {
 // do something with status
 }); 
 ```
@@ -41,7 +41,7 @@ Check whether the device has location services enabled.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.checkLocationServices( status => {
+Roam.checkLocationServices( status => {
 // do something with status
 }); 
 ```
@@ -77,7 +77,7 @@ granted, and `false` otherwise.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.checkBackgroundLocationPermission( status => {
+Roam.checkBackgroundLocationPermission( status => {
 // do something with status
 });
 ```
@@ -109,7 +109,7 @@ Call this method to request the user to enable location permissions.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.requestLocationPermission();  
+Roam.requestLocationPermission();  
 ```
 
 </div>
@@ -127,7 +127,7 @@ Call this method to enable location services.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.requestLocationServices();
+Roam.requestLocationServices();
 ```
 
 </div>
@@ -146,7 +146,7 @@ permissions.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.requestBackgroundLocationPermission();
+Roam.requestBackgroundLocationPermission();
 ```
 
 </div>
@@ -163,7 +163,7 @@ boolean value.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.isLocationTracking( status => {
+Roam.isLocationTracking( status => {
     // do something with status
 });
 ```
@@ -184,7 +184,7 @@ Get the current location of the user. You can set the accuracy from 10 to
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.getCurrentLocationListener(accuracy);
+Roam.getCurrentLocationListener(accuracy);
 ```
 
 </div>
@@ -200,7 +200,7 @@ To listen for location updates, you can add event listeners:
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.startListener('location', (result) => {   
+Roam.startListener('location', (result) => {   
  // do something with location
 });
 ```
@@ -217,7 +217,7 @@ You can also remove event listeners:
 
 ``` java
 //Stop location updates
-GeoSpark.stopListener('location'); 
+Roam.stopListener('location'); 
 ```
 
 </div>
@@ -232,7 +232,7 @@ Get the current location of the user in callback.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.getCurrentLocation(DesiredAccuracy, accuracy, success => { 
+Roam.getCurrentLocation(DesiredAccuracy, accuracy, success => { 
   // do something on success    
 }, error => {
  // do something on error
@@ -256,8 +256,8 @@ GeoSpark.getCurrentLocation(DesiredAccuracy, accuracy, success => {
 <tbody>
 <tr class="odd">
 <td><p>DesiredAccuracy</p></td>
-<td><p>GeoSpark.DesiredAccuracy.<strong>HIGH</strong> or GeoSpark.DesiredAccuracy.<strong>MEDIUM</strong> or<br />
-GeoSpark.DesiredAccuracy.<strong>LOW</strong></p></td>
+<td><p>Roam.DesiredAccuracy.<strong>HIGH</strong> or Roam.DesiredAccuracy.<strong>MEDIUM</strong> or<br />
+Roam.DesiredAccuracy.<strong>LOW</strong></p></td>
 </tr>
 </tbody>
 </table>
@@ -271,7 +271,7 @@ GeoSpark.DesiredAccuracy.<strong>LOW</strong></p></td>
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.updateCurrentLocationIos(accuracy);
+Roam.updateCurrentLocationIos(accuracy);
 ```
 
 </div>
@@ -291,7 +291,7 @@ is 10).
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.updateCurrentLocation(DesiredAccuracy, accuracy);
+Roam.updateCurrentLocation(DesiredAccuracy, accuracy);
 ```
 
 </div>
@@ -325,8 +325,8 @@ it could take up to 30 seconds depending on the GPS signal strength.
 <tbody>
 <tr class="odd">
 <td><p>DesiredAccuracy</p></td>
-<td><p>GeoSpark.DesiredAccuracy.<strong>HIGH</strong> or GeoSpark.DesiredAccuracy.<strong>MEDIUM</strong> or<br />
-GeoSpark.DesiredAccuracy.<strong>LOW</strong></p></td>
+<td><p>Roam.DesiredAccuracy.<strong>HIGH</strong> or Roam.DesiredAccuracy.<strong>MEDIUM</strong> or<br />
+Roam.DesiredAccuracy.<strong>LOW</strong></p></td>
 </tr>
 </tbody>
 </table>
@@ -340,7 +340,7 @@ GeoSpark.DesiredAccuracy.<strong>LOW</strong></p></td>
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.getCurrentLocationIos(accuracy, success => { 
+Roam.getCurrentLocationIos(accuracy, success => { 
   // do something on success    
 }, error => {
  // do something on error
@@ -353,7 +353,7 @@ GeoSpark.getCurrentLocationIos(accuracy, success => {
 
 # Logout
 
-Logout from GeoSpark SDK, using `logout()` method.
+Logout from Roam SDK, using `logout()` method.
 
 **NOTE :** You need to reinitialize the SDK in case you want to login
 again.
@@ -363,7 +363,7 @@ again.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.logout( success => {
+Roam.logout( success => {
 // do something on success
 }, error => {
 // do something on error
@@ -389,7 +389,7 @@ public void onMessageReceived(RemoteMessage remoteMessage) {
    super.onMessageReceived(remoteMessage);
    NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
    ...
-   intent.putExtra(GeoSpark.EXTRA, GeoSpark.notificationReceiveHandler(remoteMessage.getData()));
+   intent.putExtra(Roam.EXTRA, Roam.notificationReceiveHandler(remoteMessage.getData()));
    ...
    notificationManager.notify(NotificationID, builder.build());
 }
@@ -397,7 +397,7 @@ public void onMessageReceived(RemoteMessage remoteMessage) {
 protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     ...
-    GeoSpark.notificationOpenedHandler(getIntent());
+    Roam.notificationOpenedHandler(getIntent());
 }
 ```
 
@@ -420,14 +420,14 @@ processing](https://developer.android.com/reference/android/app/ActivityManager#
 which can impact the detection quality of the SDK.
 
 After explaining the benefits of disabling battery optimization, call
-the `disableBatteryOptimization()` method of the GeoSpark class.
+the `disableBatteryOptimization()` method of the Roam class.
 
 <div class="code panel pdl" style="border-width: 1px;">
 
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.disableBatteryOptimization();
+Roam.disableBatteryOptimization();
 ```
 
 </div>
@@ -444,7 +444,7 @@ battery optimization for your app.
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.isBatteryOptimizationEnabled();
+Roam.isBatteryOptimizationEnabled();
 ```
 
 </div>
@@ -453,14 +453,14 @@ GeoSpark.isBatteryOptimizationEnabled();
 
 # Allow Mock Location
 
-GeoSpark SDKs **reject** Mock Locations on the device by default.
+Roam SDKs **reject** Mock Locations on the device by default.
 
 <div class="code panel pdl" style="border-width: 1px;">
 
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.allowMockLocation(Boolean);
+Roam.allowMockLocation(Boolean);
 ```
 
 </div>
@@ -494,7 +494,7 @@ GeoSpark.allowMockLocation(Boolean);
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.setTrackingInAppState(STATE);
+Roam.setTrackingInAppState(STATE);
 ```
 
 </div>
@@ -513,9 +513,9 @@ GeoSpark.setTrackingInAppState(STATE);
 <tbody>
 <tr class="odd">
 <td><p>STATE</p></td>
-<td><p>GeoSpark.AppState.FOREGROUND (or)</p>
-<p>GeoSpark.AppState.BACKGROUND (or)</p>
-<p>GeoSpark.AppState.ALWAYS_ON</p></td>
+<td><p>Roam.AppState.FOREGROUND (or)</p>
+<p>Roam.AppState.BACKGROUND (or)</p>
+<p>Roam.AppState.ALWAYS_ON</p></td>
 </tr>
 </tbody>
 </table>
@@ -529,7 +529,7 @@ GeoSpark.setTrackingInAppState(STATE);
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.offlineLocationTracking(Boolean);
+Roam.offlineLocationTracking(Boolean);
 ```
 
 </div>
@@ -567,13 +567,13 @@ For enable accuracy filter for passive , active and reactive tracking
 <div class="codeContent panelContent pdl">
 
 ``` java
-GeoSpark.enableAccuracyEngine();
+Roam.enableAccuracyEngine();
 ```
 
 for disable accuracy filter
 
 ```
- GeoSpark.disableAccuracyEngine();
+ Roam.disableAccuracyEngine();
 ```
 
 </div>
