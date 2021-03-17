@@ -123,59 +123,6 @@ GeoSpark methods under this `application:didFinishLaunchingWithOptions:`
 }
 ```
 
-Creating Users 
-==============
-
-
-Once the SDK is initialized, we need to *create* or *get a user* to
-start the tracking and use other methods. Every user created will have a
-unique Roam identifier which will be used later to login and access
-developer APIs. We can call it as Roam userId.
-
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-Roam.createUser("Description", success => {
- // do something on success    
-},
-error => {
-// do something on error
-});
-```
-
-The option *user description* can be used to update your user
-information such as name, address or add an existing user ID. Make sure
-the information is encrypted if you are planning to save personal user
-information like email or phone number.
-
-You can always set or update user descriptions later using the below
-code.
-
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-Roam.setDescription("SET USER DESCRIPTION HERE");
-```
-
-If you already have a GeoSpark userID which you would like to reuse
-instead of creating a new user, use the below to get user session.
-
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-Roam.getUser("USER-ID", success => {
-// do something on success    
-},
-error => {
-// do something on error
-});
-```
-You can subscribe to locations and events and use the data locally on your device or send it directly to your own backend server.
-
-To do that, you need to set the location and event listener to `true` using the below method. By default the status will set to `false` and needs to be set to `true` in order to stream the location and events updates to the same device or other devices.
-
-```
-Roam.toggleListener(locations, events, success => {
- // do something on success    
-},
-error => {
-// do something on error
-});
-```
 
 **Request Permissions** 
 =======================
@@ -224,11 +171,11 @@ Location Tracking
 ### Start Tracking 
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-Roam.startTracking(TrackingMode);
+Roam.startSelfTracking(TrackingMode);
 ```
 
 Use the tracking modes while you use the startTracking method
-`Roam.startTracking`
+`Roam.startSelfTracking`
 
 ### **Tracking Modes** 
 
@@ -252,11 +199,11 @@ for continuous tracking.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 //active tracking
-Roam.startTracking(Roam.TrackingMode.ACTIVE);
+Roam.startSelfTracking(Roam.TrackingMode.ACTIVE);
 // balanced tracking
-Roam.startTracking(Roam.TrackingMode.BALANCED);
+Roam.startSelfTracking(Roam.TrackingMode.BALANCED);
 // passive tracking
-Roam.startTracking(Roam.TrackingMode.PASSIVE);
+Roam.startSelfTracking(Roam.TrackingMode.PASSIVE);
 ```
 
 ### Custom Tracking Modes 
@@ -279,32 +226,48 @@ customize and build your own tracking modes.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 //Update location based on distance between locations.
-Roam.startTrackingDistanceInterval("DISTANCE IN METERS", "STATIONARY DURATION IN SECONDS", Roam.DesiredAccuracy.HIGH);
+Roam.startSelfTrackingDistanceInterval("DISTANCE IN METERS", "STATIONARY DURATION IN SECONDS", Roam.DesiredAccuracy.HIGH);
 ```
 
 **Time between location updates example code:**
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 //Update location based on time interval.
-Roam.startTrackingTimeInterval("INTERVAL IN SECONDS", Roam.DesiredAccuracy.HIGH);
+Roam.startSelfTrackingTimeInterval("INTERVAL IN SECONDS", Roam.DesiredAccuracy.HIGH);
 ```
 
 **iOS**
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-Roam.startTrackingCustom(allowBackground,pauseAutomatic,activityType,
-                              desiredAccuracy,showBackIndicator,distanceFilter,accuracyFilter);
+Roam.startSelfTrackingCustom(allowBackground, pauseAutomatic, activityType,
+                              desiredAccuracy, showBackIndicator, distanceFilter, accuracyFilter);
 ```
 
 Example
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-Roam.startTrackingCustom(true,true,Roam.ActivityType.FITNESS,
+Roam.startSelfTrackingCustom(true, true, Roam.ActivityType.FITNESS,
           Roam.DesiredAccuracyIOS.BEST,true,10,10);
 ```
 
 You may see a delay if the user's device is in low power mode or has
 connectivity issues.
+
+You only need to call these methods once, as these settings will be persisted across App sessions.
+To listen for location updates, you can add event listeners:
+```
+Roam.startListener('location', (result) => {   
+ // do something with location
+});
+```
+
+Add event listeners outside of your component lifecycle (e.g., outside of componentDidMount) if you want them to work when the app is in the background.
+You can also remove event listeners:
+```
+//Stop location updates
+Roam.stopListener('location'); 
+
+```
 
 Stop Tracking 
 -------------
@@ -312,85 +275,8 @@ Stop Tracking
 To stop the tracking use the below method.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-Roam.stopTracking();
+Roam.stopSelfTracking();
 ```
-
-Publish Messages 
-=================
- 
-**PublishOnly**
-
-It will start publishing the location updates which will be available for other users or your backend libraries to listen to these location updates. This method will only publish and will not save location data to our server.
-We will now have an option to send `meta-data` as a parameter along with location updates in the below json format.
-
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-Roam.publishOnly(arrayOfPublishParameters, metadataJSON);
-```
-Example
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-//arrayOfPublishParameters is mandatory 
-let arrayOfPublishParameters = [Roam.Publish.USER_ID, 
-           Roam.Publish.APP_ID,
-           Roam.Publish.APP_CONTEXT];
-
-//Metadata is not mandatory
-let metadataJSON = {"METADATA": {"1": true, "2": true, "3":true}};
-
-Roam.publishOnly(arrayOfPublishParameters, metadataJSON);
-(optional)
-Roam.publishOnly(arrayOfPublishParameters, null);
-```
-**PublishAndSave**
-
-It will both publish location data and these data will be sent to Roam servers for further processing and data will be saved in our database servers.
-We will now have an option to send meta-data as a parameter along with location updates in the below json format.
-
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-Roam.publishAndSave(metadataJSON);
-```
-Example
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-//Metadata is not mandatory
-let metadataJSON = {"METADATA": {"1": true, "2": true, "3":true}};
-
-Roam.publishAndSave(metadataJSON);
-(optional)
-Roam.publishAndSave(null);
-```
-**StopPublishing**
-
-It will stop publishing the location data to other clients.
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-Roam.stopPublishing();
-```
-
-Subscribe Messages
-=================
-
-Now that you have enabled the location listener, use the below method to subscribe to your own or other user's location updates and events. 
-
-**Subscribe**
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-Roam.subscribe(TYPE, "USER-ID");
-```
-**UnSubscribe**
-``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-Roam.unSubscribe(TYPE, "USER-ID");
-```
-
-<div class="table-wrap">
-
-| **Type**                        | **Description** | 
-| --------------------------------| -------- | 
-| Roam.SubscribeListener.LOCATION | Subscribe to your own location (or) other user's location updates.   | 
-| Roam.SubscribeListener.EVENTS   | Subscribe to your own events.  | 
-| Roam.SubscribeListener.BOTH     | Subscribe to your own events and location (or) other user's location updates.  | 
-
-
-
-
-
-
 
 
 
