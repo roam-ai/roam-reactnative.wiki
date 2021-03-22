@@ -13,8 +13,8 @@ Here’s a link to our example app :
 In your project directory, install from npm, and then link it.
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-$ npm install react-native-roam --save
-$ react-native link react-native-roam
+$ npm install roam-reactnative --save
+$ react-native link roam-reactnative
 ```
 
 **Installation** 
@@ -82,7 +82,7 @@ dependencies {
 Import the module in `App.js` file
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
-import Roam from 'react-native-roam'; 
+import Roam from 'roam-reactnative'; 
 ```
 
 **Android**
