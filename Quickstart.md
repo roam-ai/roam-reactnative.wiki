@@ -293,14 +293,14 @@ Roam.startTrackingTimeInterval("INTERVAL IN SECONDS", Roam.DesiredAccuracy.HIGH)
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 Roam.startTrackingCustom(allowBackground,pauseAutomatic,activityType,
-                              desiredAccuracy,showBackIndicator,distanceFilter,accuracyFilter);
+                              desiredAccuracy,showBackIndicator,distanceFilter,accuracyFilter,updateInterval);
 ```
 
 Example
 
 ``` {.syntaxhighlighter-pre data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"}
 Roam.startTrackingCustom(true,true,Roam.ActivityType.FITNESS,
-          Roam.DesiredAccuracyIOS.BEST,true,10,10);
+          Roam.DesiredAccuracyIOS.BEST,true,10,10,1);
 ```
 
 You may see a delay if the user's device is in low power mode or has
