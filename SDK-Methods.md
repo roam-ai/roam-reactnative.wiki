@@ -23,18 +23,31 @@ To listen for location updates, you can add event listeners:
 ```
 Roam.startListener('location', (result) => {   
  // do something with location
+ // access latitude with location.location.latitude
+ // access longitude with location.location.longitude
+ // access speed with location.location.speed
 });
 ```
 To listen for location received updates, you can add event listeners:
 ```
 Roam.startListener('location_received', (result) => {   
  // do something with location
+ // access latitude with result.location.latitude
+ // access longitude with result.location.longitude
+ // access speed with result.location.speed
 });
 ```
 To listen for trip status updates, you can add event listeners:
 ```
 Roam.startListener('trip_status', (result) => {   
  // do something with trip_status
+ // access latitude with result.latitude
+ // access longitude with result.longitude
+ // access speed with result.speed
+ // access distance with result.distance
+ // access duration with result.duration
+ // access pace with result.pace
+ // access tripId with result.tripId
 });
 ```
 To listen for error updates, you can add event listeners:
