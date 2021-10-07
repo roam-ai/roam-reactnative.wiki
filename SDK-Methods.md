@@ -229,10 +229,11 @@ Roam.getTripSummary("TRIP-ID", success => {
 // access total elevation gain with success.totalElevationGain
 // access route array with success.route
 // access activity inside route array with activity
-// access activity inside route array with activity
-// access activity inside route array with activity
-// access activity inside route array with activity
-
+// access altitude inside route array with altitude
+// access latitude inside route array with latitude
+// access longitude inside route array with activity
+// access elevation gain inside route array with elevationGain
+// access recorded timestamp inside route array with recordedAt
 },
 error => {
 // do something on error
