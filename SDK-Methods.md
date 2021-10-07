@@ -211,6 +211,33 @@ error => {
 // do something on error
 });
 ```
+</div>
+
+</div>
+
+To get the trip summary.
+
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+``` java
+Roam.getTripSummary("TRIP-ID", success => {
+// do something on success
+// access distance with success.distance
+// access duration with success.duration
+// access total elevation gain with success.totalElevationGain
+// access route array with success.route
+// access activity inside route array with activity
+// access activity inside route array with activity
+// access activity inside route array with activity
+// access activity inside route array with activity
+
+},
+error => {
+// do something on error
+});
+```
 
 </div>
 
