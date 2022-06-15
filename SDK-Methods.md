@@ -268,6 +268,9 @@ To stop receiving trip status updates, use the below method.
 ```
 //unsubscribe to trip status
 Roam.unSubscribeTripStatus("Trip ID");
+
+//unsubscribe to all trip status
+Roam.unSubscribeTripStatus();
 ```
 </div>
 </div>
