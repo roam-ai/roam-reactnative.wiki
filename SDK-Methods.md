@@ -275,7 +275,59 @@ Roam.unSubscribeTripStatus();
 </div>
 </div>
 
+#Accuracy Config
 
+Set Accuracy Config
+
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+```
+Roam.setTrackingConfig(accuracy, timeout, source, discardLocation,
+success => {
+console.log(JSON.stringify(success))
+}, error => {
+console.log(JSON.stringify(error))
+)
+})
+
+//source should be set null for iOS
+```
+</div>
+</div>
+
+Get Accuracy Config
+
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+```
+Roam.getTrackingConfig(success => {
+console.log(JSON.stringify(success))
+}, error => {
+console.log(JSON.stringify(error))
+})
+```
+</div>
+</div>
+
+Reset Accuracy Config
+
+<div class="code panel pdl" style="border-width: 1px;">
+
+<div class="codeContent panelContent pdl">
+
+```
+Roam.resetTrackingConfig(success => {
+console.log(JSON.stringify(success))
+}, error => {
+console.log(JSON.stringify(error))
+})
+```
+</div>
+</div>
 
 
 
